@@ -1,0 +1,25 @@
+<section class="characters-section" *ngIf="characterList?.length; else noCharacters">
+  <header class="characters-header">
+    <h1 class="title">Gryffindor</h1>
+    <p class="subtitle">Listado de personajes de la casa de Hogwarts</p>
+  </header>
+
+  <div class="characters-grid">
+    <app-characters-card
+      *ngFor="let character of characterList"
+      [character]="character">
+    </app-characters-card>
+  </div>
+</section>
+
+<ng-template #noCharacters>
+  <section class="characters-section empty">
+    <header class="characters-header">
+      <h1 class="title">Gryffindor</h1>
+    </header>
+    <p class="empty-message">
+      No hay personajes para mostrar. Tal vez todos están en clase de Defensa Contra las Artes Oscuras.
+    </p>
+  </section>
+</ng-template>
+

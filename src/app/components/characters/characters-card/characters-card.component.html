@@ -1,0 +1,37 @@
+<article class="character-card">
+  <div class="card-inner">
+    <div class="card-image" *ngIf="character.image; else noImage">
+      <img [src]="character.image" [alt]="character.name" loading="lazy" />
+    </div>
+    <ng-template #noImage>
+      <div class="card-image placeholder">
+        <span class="initials">{{ character.name | slice:0:1 }}</span>
+      </div>
+    </ng-template>
+
+    <header class="card-header">
+      <h2 class="name">{{ character.name }}</h2>
+      <p class="house" *ngIf="character.house">{{ character.house }}</p>
+    </header>
+
+    <section class="card-body">
+      <p class="info">
+        <span class="label">Especie:</span>
+        <span>{{ character.species }}</span>
+      </p>
+      <p class="info" *ngIf="character.gender">
+        <span class="label">Género:</span>
+        <span>{{ character.gender }}</span>
+      </p>
+      <p class="info" *ngIf="character.actor">
+        <span class="label">Actor:</span>
+        <span>{{ character.actor }}</span>
+      </p>
+      <p class="info" *ngIf="character.patronus">
+        <span class="label">Patronus:</span>
+        <span>{{ character.patronus }}</span>
+      </p>
+    </section>
+  </div>
+</article>
+
